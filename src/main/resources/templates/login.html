@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>WebLogin</title>
+</head>
+<body>
+
+<h2>Registro</h2>
+
+<form th:action="@{/register}" th:object="${userInfo}" method="post">
+
+    <label>Correo:</label><br>
+    <input type="email" th:field="*{correo}" required><br><br>
+
+    <label>Nombre:</label><br>
+    <input type="text" th:field="*{nombre}" required><br><br>
+
+    <label>Edad (1-12):</label><br>
+    <input type="number" th:field="*{edad}" min="1" max="12" required><br><br>
+
+    <label>Sexo:</label><br>
+    <input type="radio" th:field="*{sexo}" value="Femenino" required> Femenino<br>
+    <input type="radio" th:field="*{sexo}" value="Masculino"> Masculino<br>
+    <input type="radio" th:field="*{sexo}" value="Otro"> Otro<br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>
